@@ -21,3 +21,9 @@ python -m http.server 8000 --bind 127.0.0.1
 本地打开 <http://127.0.0.1:8000/>。修改译文后重新运行 `python build.py`，将 Markdown 与生成的 HTML 一起提交。GitHub Pages 发布源使用 `main` 分支的 `/(root)`；`.nojekyll` 使已生成的页面直接发布。
 
 主页仓库 `xingshuozhu1998.github.io` 的 `knownSites` 配置保存本站中文介绍，主页会自动收录启用了 Pages 的公开仓库。
+
+## 验证记录
+
+本地浏览器检查已通过：1440px 桌面与 390px 手机视口均无横向溢出；正文 76 个标题、32 个 LaTeX 公式正常显示，未出现 JavaScript 或公式渲染错误；30 个折叠章节可统一展开、收起，目录跳转会自动展开目标所在章节。远端 Markdown 和生成页面已与本地文件逐字核对。
+
+原文图 3 引用的 `have_we_sampled_enough.png` 返回 404，其余 10 张引用图片可访问。当前仍保留原始图片链接；仓库中的 `validation_error_vs_num_trials.png` 可作为网页替代候选，待维护者确认。此问题不影响正文、目录与公式阅读。
