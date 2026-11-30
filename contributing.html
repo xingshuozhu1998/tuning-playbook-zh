@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>贡献指南 · Tuning Playbook</title>
+<meta name="description" content="Deep Learning Tuning Playbook 中文阅读站，涵盖 hyperparameter tuning、实验设计和训练调试，保留英文标题、专业术语、公式与代码。">
+<meta name="theme-color" content="#f7f8fa">
+<style>
+:root{color-scheme:light;--ink:#17212f;--muted:#56647a;--line:#dfe5ed;--blue:#285be6;--paper:#f7f8fa}
+*{box-sizing:border-box}html{scroll-padding-top:6rem}body{margin:0;color:var(--ink);background:var(--paper);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:16px;line-height:1.85}
+a{color:var(--blue);text-underline-offset:.2em;overflow-wrap:anywhere}a:hover{text-decoration-thickness:2px}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+.topbar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}.topbar-inner{max-width:1440px;margin:auto;padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}.brand{font-weight:700;text-decoration:none;color:var(--ink)}.topnav{display:flex;gap:1.25rem;font-size:.875rem;flex-wrap:wrap}
+.layout{display:grid;grid-template-columns:255px minmax(0,1fr);max-width:1440px;margin:auto;gap:2.5rem;padding:2rem}.sidebar{position:sticky;top:6rem;align-self:start;max-height:calc(100vh - 7rem);overflow:auto;font-size:.875rem}.sidebar h2{font-size:1rem;margin:0 0 1rem}.sidebar ul{list-style:none;margin:0;padding:0}.sidebar li{margin:0 0 .65rem}.sidebar a{color:var(--muted);text-decoration:none}.sidebar a:hover{color:var(--blue)}
+.content{min-width:0;background:white;border:1px solid var(--line);border-radius:14px;padding:clamp(1.25rem,4vw,3.5rem);max-width:1040px}.edition{color:var(--muted);font-size:.875rem;border-bottom:1px solid var(--line);padding-bottom:1.25rem;margin-bottom:1.5rem}.edition p{margin:.4rem 0}.controls{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1rem}button{font:inherit;font-size:.875rem;color:var(--ink);border:1px solid var(--line);background:white;border-radius:6px;padding:.4rem .8rem;cursor:pointer}button:hover{background:var(--paper)}
+article{overflow-wrap:anywhere}article h1{font-size:clamp(1.8rem,3.5vw,2.65rem);line-height:1.25;margin:0 0 1.5rem;letter-spacing:-.035em}article h2{font-size:1.65rem;line-height:1.4;margin:3rem 0 1.25rem;padding-top:.5rem;border-top:1px solid var(--line)}article h3{font-size:1.3rem;line-height:1.5;margin:2.25rem 0 1rem}article h4,article h5{font-size:1.05rem;line-height:1.6;margin:1.75rem 0 .8rem}article p{margin:.9rem 0}article li{margin:.4rem 0}article ul,article ol{padding-left:1.5rem}article ul ul,article ol ul{margin:.4rem 0}article blockquote{margin:1rem 0;border-left:3px solid var(--blue);padding:.5rem 1.25rem;background:var(--paper)}
+code,pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.875em}code{background:#eff2f7;padding:.1em .3em;border-radius:4px}pre{padding:1.25rem;background:#eff2f7;border-radius:8px;overflow:auto;line-height:1.7;white-space:pre}pre code{padding:0;background:transparent}img{max-width:100%;height:auto}article p:has(>img){overflow:auto}summary{cursor:pointer;color:var(--blue);padding:.5rem .75rem;background:var(--paper);border-radius:6px;font-size:.875rem}details{margin:1rem 0}details[open]>summary{margin-bottom:1rem}details>br{display:none}mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:.6rem 0}table{display:block;max-width:100%;overflow:auto;border-collapse:collapse}th,td{padding:.6rem;border:1px solid var(--line)}.anchor-alias{scroll-margin-top:6rem}.footnotes{font-size:.875rem}.footer{padding-top:2rem;margin-top:3rem;border-top:1px solid var(--line);font-size:.875rem;color:var(--muted)}.skip{position:absolute;left:1rem;top:-5rem;background:white;padding:.5rem;z-index:10}.skip:focus{top:.5rem}
+@media(max-width:960px){.layout{grid-template-columns:210px minmax(0,1fr);gap:1.25rem;padding:1.25rem}.topbar-inner{padding:1rem 1.25rem}}
+@media(max-width:720px){.topbar{position:static}.topbar-inner{display:block}.topnav{margin-top:.5rem;gap:.75rem}.layout{display:block;padding:1rem}.sidebar{position:static;max-height:none;margin:0 0 1rem;border:1px solid var(--line);padding:1rem;background:white;border-radius:10px}.sidebar nav{columns:2;column-gap:1rem}.sidebar li{break-inside:avoid}.content{padding:1.2rem}.controls{gap:.5rem}article h2{font-size:1.4rem}article h3{font-size:1.15rem}article ul,article ol{padding-left:1.2rem}img[width="49%"]{width:100%}html{scroll-padding-top:1rem}}
+@media print{.topbar,.sidebar,.controls,.skip{display:none}.layout{display:block;padding:0}.content{border:0;max-width:none;padding:0}details{display:block}a{color:inherit}}
+</style>
+<script>window.MathJax = {tex: {inlineMath: [['$', '$']], displayMath: [['$$', '$$']]}, svg: {fontCache: 'global'}, startup: {pageReady: () => MathJax.startup.defaultPageReady().then(() => { if (location.hash) revealHash(); })}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-svg.js"></script>
+</head>
+<body>
+<a class="skip" href="#reading">跳到正文</a>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="index.html">Tuning Playbook · 中文阅读</a><nav class="topnav" aria-label="网站导航"><a href="https://xingshuozhu1998.github.io/">学习主页</a><a href="contributing.html">贡献指南</a><a href="CONTRIBUTING_zh.md" download>下载 Markdown</a><a href="https://github.com/google-research/tuning_playbook">英文原文</a></nav></div></header>
+<div class="layout"><aside class="sidebar"><h2>阅读导航</h2><nav aria-label="主要章节"><ul><li><a href="index.html#who-is-this-document-for">适用读者</a></li><li><a href="index.html#guide-for-starting-a-new-project">启动新项目</a></li><li><a href="index.html#a-scientific-approach-to-improving-model-performance">实验设计与调优</a></li><li><a href="index.html#determining-the-number-of-steps-for-each-training-run">确定训练步数</a></li><li><a href="index.html#additional-guidance-for-the-training-pipeline">训练流程建议</a></li><li><a href="index.html#faqs">常见问题</a></li><li><a href="index.html#citing">引用原文</a></li></ul></nav></aside>
+<main class="content" id="reading"><div class="edition"><p>Deep Learning Tuning Playbook 中文译本</p><p>保留英文标题和专业术语；中文翻译由 GPT-6.2-sol 生成并经审校。原作者及引用信息见正文。</p></div>
+<article><h1 id="how-to-contribute">How to Contribute</h1>
+<ul>
+<li>
+<p>Google 未对本项目提供官方产品支持。</p>
+</li>
+<li>
+<p>欢迎向我们反馈！</p>
+<ul>
+<li>如果你喜欢这份指南，欢迎在仓库点个 star（GitHub 的收藏功能），也可以发送邮件到
+deep-learning-tuning-playbook [at] googlegroups.com。你的好评有助于我们说明
+为什么值得继续制作这类资源。</li>
+<li>如果发现任何疑似有误的内容，请提交 issue（问题记录）发起讨论。
+如果有疑问或其他想交流的内容，而这类内容不适合提交 issue，请在 GitHub 上
+新开一个讨论主题。</li>
+</ul>
+</li>
+<li>
+<p>如前言所述，这份文档会持续更新。我们预计会定期改进，既会做小幅修订，
+也会有较大的更新。如果你想收到更新通知，请 watch（订阅）我们的仓库
+（参见相关说明）。</p>
+</li>
+<li>
+<p>提交 pull request（合并请求）前，请先通过 issue 跟踪系统与作者沟通。</p>
+</li>
+</ul>
+<h2 id="contributor-license-agreement">Contributor License Agreement</h2>
+<p>向本项目提交贡献时，必须签署 Contributor License Agreement（CLA，贡献者许可协议）。
+你（或你的雇主）保留对贡献内容的著作权。这份协议仅授权我们在本项目中使用和重新分发
+你的贡献内容。请前往
+<a href="https://cla.developers.google.com/">https://cla.developers.google.com/</a> 查看已备案的协议，或签署新协议。</p>
+<p>通常只需提交一次 CLA。如果你已经提交过 CLA，即使当时是为其他项目提交的，
+一般也无需再次提交。</p>
+<h2 id="code-reviews">Code Reviews</h2>
+<p>所有提交都必须经过 review（代码审查），项目成员的提交也同样适用。我们通过
+GitHub pull request 进行审查。有关 pull request 的用法，请查阅
+<a href="https://help.github.com/articles/about-pull-requests/">GitHub Help</a>。</p>
+<h2 id="community-guidelines">Community Guidelines</h2>
+<p>本项目遵循
+<a href="https://opensource.google/conduct/">Google's Open Source Community Guidelines</a>。</p>
+</article>
+<footer class="footer"><p>原作：Varun Godbole、George E. Dahl、Justin Gilmer、Christopher J. Shallue、Zachary Nado。</p><p>依据 <a href="https://github.com/google-research/tuning_playbook/tree/7554a51f5d3002ba90308d39701b586f5a9b962e">google-research/tuning_playbook 的 7554a51 版本</a>翻译。原作采用 <a href="LICENSE">CC BY 4.0</a>；本仓库保留许可与 <a href="CITATION.bib">BibTeX 引用</a>。</p><p><a href="https://github.com/xingshuozhu1998/tuning-playbook-zh">本站源码</a> · <a href="#reading">返回正文开头</a></p></footer>
+</main></div>
+<script>
+// 原文目录包含大小写不同的 fragment；页面生成时保留其别名，并在跳转时打开所在折叠节。
+function revealHash() {
+  const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (!target) return;
+  for (let node = target.parentElement; node; node = node.parentElement) {
+    if (node.tagName === 'DETAILS') node.open = true;
+  }
+  requestAnimationFrame(() => target.scrollIntoView({block: 'start'}));
+}
+window.addEventListener('hashchange', revealHash);
+window.addEventListener('load', revealHash);
+document.querySelectorAll('[data-expand]').forEach(button => {
+  button.addEventListener('click', () => {
+    document.querySelectorAll('article details').forEach(section => { section.open = button.dataset.expand === 'true'; });
+  });
+});
+</script>
+</body></html>
